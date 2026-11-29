@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.demo.service.SubmissionServiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-29T13:05:35.436Z" hostname="alex-System-Product-Name" time="0.145">
+  <properties/>
+  <testcase name="shouldGradeSubmission()" classname="com.example.demo.service.SubmissionServiceTest" time="0.035"/>
+  <testcase name="shouldRejectDuplicateSubmission()" classname="com.example.demo.service.SubmissionServiceTest" time="0.022"/>
+  <testcase name="shouldRejectInvalidScore()" classname="com.example.demo.service.SubmissionServiceTest" time="0.021"/>
+  <testcase name="shouldSubmitAssignment()" classname="com.example.demo.service.SubmissionServiceTest" time="0.026"/>
+  <testcase name="shouldFindSubmissionsByStudent()" classname="com.example.demo.service.SubmissionServiceTest" time="0.032"/>
+  <system-out><![CDATA[2026-11-29T21:05:35.437+08:00  INFO 23738 --- [demo] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.demo.service.SubmissionServiceTest]: SubmissionServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T21:05:35.439+08:00  INFO 23738 --- [demo] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.demo.DemoApplication for test class com.example.demo.service.SubmissionServiceTest
+Hibernate: 
+    insert 
+    into
+        category
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        course
+        (category_id, description, duration_hours, teacher_id, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        assignment
+        (description, due_date, lesson_id, max_score, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (email, name, role) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    select
+        s1_0.id 
+    from
+        submission s1_0 
+    where
+        s1_0.student_id=? 
+        and s1_0.assignment_id=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        submission
+        (assignment_id, content, feedback, score, student_id, submitted_at) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        category
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        course
+        (category_id, description, duration_hours, teacher_id, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        assignment
+        (description, due_date, lesson_id, max_score, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (email, name, role) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    select
+        s1_0.id 
+    from
+        submission s1_0 
+    where
+        s1_0.student_id=? 
+        and s1_0.assignment_id=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        submission
+        (assignment_id, content, feedback, score, student_id, submitted_at) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        s1_0.id 
+    from
+        submission s1_0 
+    where
+        s1_0.student_id=? 
+        and s1_0.assignment_id=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        category
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        course
+        (category_id, description, duration_hours, teacher_id, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        assignment
+        (description, due_date, lesson_id, max_score, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (email, name, role) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    select
+        s1_0.id 
+    from
+        submission s1_0 
+    where
+        s1_0.student_id=? 
+        and s1_0.assignment_id=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        submission
+        (assignment_id, content, feedback, score, student_id, submitted_at) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        category
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        course
+        (category_id, description, duration_hours, teacher_id, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        assignment
+        (description, due_date, lesson_id, max_score, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (email, name, role) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    select
+        s1_0.id 
+    from
+        submission s1_0 
+    where
+        s1_0.student_id=? 
+        and s1_0.assignment_id=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        submission
+        (assignment_id, content, feedback, score, student_id, submitted_at) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        count(*) 
+    from
+        assignment a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.assignment_id,
+        s1_0.content,
+        s1_0.feedback,
+        s1_0.score,
+        s1_0.student_id,
+        s1_0.submitted_at 
+    from
+        submission s1_0 
+    where
+        s1_0.assignment_id=?
+Hibernate: 
+    insert 
+    into
+        category
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        course
+        (category_id, description, duration_hours, teacher_id, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        assignment
+        (description, due_date, lesson_id, max_score, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        category
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        course
+        (category_id, description, duration_hours, teacher_id, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        assignment
+        (description, due_date, lesson_id, max_score, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (email, name, role) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    select
+        s1_0.id 
+    from
+        submission s1_0 
+    where
+        s1_0.student_id=? 
+        and s1_0.assignment_id=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        submission
+        (assignment_id, content, feedback, score, student_id, submitted_at) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        s1_0.id 
+    from
+        submission s1_0 
+    where
+        s1_0.student_id=? 
+        and s1_0.assignment_id=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        submission
+        (assignment_id, content, feedback, score, student_id, submitted_at) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        count(*) 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.assignment_id,
+        s1_0.content,
+        s1_0.feedback,
+        s1_0.score,
+        s1_0.student_id,
+        s1_0.submitted_at 
+    from
+        submission s1_0 
+    where
+        s1_0.student_id=?
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

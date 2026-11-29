@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 <meta http-equiv="x-ua-compatible" content="IE=edge"/>
-<title>Test results - shouldFindStudentsByCourse()</title>
+<title>Test results - shouldScoreQuizWithAllCorrectAnswers()</title>
 <link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
 <link href="../css/style.css" rel="stylesheet" type="text/css"/>
 <script src="../js/report.js" type="text/javascript"></script>
@@ -12,8 +12,8 @@
 <div id="content">
 <div class="breadcrumbs">
 <a class="breadcrumb" href="../index.html">all</a> &gt; 
-<a class="breadcrumb" href="index.html">com.example.demo.service.EnrollmentServiceTest</a> &gt; 
-<span class="breadcrumb">shouldFindStudentsByCourse()</span>
+<a class="breadcrumb" href="index.html">com.example.demo.service.QuizServiceTest</a> &gt; 
+<span class="breadcrumb">shouldScoreQuizWithAllCorrectAnswers()</span>
 </div>
 <div class="tab-container">
 <ul class="tabLinks">
@@ -23,7 +23,7 @@
 </ul>
 <div class="tab">
 <h2>Gradle Test Run :test</h2>
-<h1>shouldFindStudentsByCourse()</h1>
+<h1>shouldScoreQuizWithAllCorrectAnswers()</h1>
 <div class="tab-container">
 <ul class="tabLinks">
 <li>
@@ -63,7 +63,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.032s</div>
+<div class="counter">0.041s</div>
 <p>duration</p>
 </div>
 </td>
@@ -86,23 +86,9 @@
 <h2>standard output</h2>
 <span class="code">
 <div class="clipboard-copy-btn-container">
-<button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="root-0-test-stdout-shouldFindStudentsByCourse()">Copy</button>
+<button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="root-0-test-stdout-shouldScoreQuizWithAllCorrectAnswers()">Copy</button>
 </div>
-<pre id="root-0-test-stdout-shouldFindStudentsByCourse()">Hibernate: 
-    insert 
-    into
-        users
-        (email, name, role) 
-    values
-        (?, ?, ?)
-Hibernate: 
-    insert 
-    into
-        users
-        (email, name, role) 
-    values
-        (?, ?, ?)
-Hibernate: 
+<pre id="root-0-test-stdout-shouldScoreQuizWithAllCorrectAnswers()">Hibernate: 
     insert 
     into
         category
@@ -117,57 +103,100 @@ Hibernate:
     values
         (?, ?, ?, ?, ?)
 Hibernate: 
-    select
-        e1_0.id 
-    from
-        enrollment e1_0 
-    where
-        e1_0.student_id=? 
-        and e1_0.course_id=? 
-    fetch
-        first ? rows only
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
 Hibernate: 
     insert 
     into
-        enrollment
-        (course_id, enroll_date, status, student_id) 
+        quiz
+        (module_id, time_limit_minutes, title) 
     values
-        (?, ?, ?, ?)
-Hibernate: 
-    select
-        e1_0.id 
-    from
-        enrollment e1_0 
-    where
-        e1_0.student_id=? 
-        and e1_0.course_id=? 
-    fetch
-        first ? rows only
+        (?, ?, ?)
 Hibernate: 
     insert 
     into
-        enrollment
-        (course_id, enroll_date, status, student_id) 
+        question
+        (order_index, quiz_id, text, type) 
     values
         (?, ?, ?, ?)
 Hibernate: 
-    select
-        count(*) 
-    from
-        course c1_0 
-    where
-        c1_0.id=?
+    insert 
+    into
+        answer_option
+        (is_correct, question_id, text) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        answer_option
+        (is_correct, question_id, text) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        question
+        (order_index, quiz_id, text, type) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        answer_option
+        (is_correct, question_id, text) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        answer_option
+        (is_correct, question_id, text) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (email, name, role) 
+    values
+        (?, ?, ?)
 Hibernate: 
     select
-        e1_0.id,
-        e1_0.course_id,
-        e1_0.enroll_date,
-        e1_0.status,
-        e1_0.student_id 
+        qs1_0.id,
+        qs1_0.quiz_id,
+        qs1_0.score,
+        qs1_0.student_id,
+        qs1_0.taken_at 
     from
-        enrollment e1_0 
+        quiz_submission qs1_0 
     where
-        e1_0.course_id=?
+        qs1_0.student_id=? 
+        and qs1_0.quiz_id=?
+Hibernate: 
+    select
+        q1_0.id,
+        q1_0.order_index,
+        q1_0.quiz_id,
+        q1_0.text,
+        q1_0.type 
+    from
+        question q1_0 
+    where
+        q1_0.quiz_id=? 
+    order by
+        q1_0.order_index
+Hibernate: 
+    insert 
+    into
+        quiz_submission
+        (quiz_id, score, student_id, taken_at) 
+    values
+        (?, ?, ?, ?)
 </pre>
 </span>
 </div>
@@ -181,7 +210,7 @@ Hibernate:
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.9.2</a> at 29 нояб. 2026 г., 20:23:20</p>
+<a href="https://www.gradle.org">Gradle 9.9.2</a> at 29 нояб. 2026 г., 21:05:35</p>
 </div>
 </div>
 </body>
