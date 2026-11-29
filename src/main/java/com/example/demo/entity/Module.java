@@ -30,6 +30,19 @@ public class Module {
 
     public Module() {}
 
+    @OneToOne(mappedBy = "module", fetch = FetchType.LAZY,
+            cascade = CascadeType.ALL, orphanRemoval = true)
+    private Quiz quiz;
+
+    public Quiz getQuiz() { return quiz; }
+
+    public void setQuiz(Quiz quiz) {
+        this.quiz = quiz;
+        if (quiz != null) {
+            quiz.setModule(this);
+        }
+    }
+
     public Module(String title, Integer orderIndex) {
         this.title = title;
         this.orderIndex = orderIndex;
