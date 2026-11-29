@@ -2,6 +2,9 @@ package com.example.demo.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "course")
 public class Course {
@@ -26,11 +29,27 @@ public class Course {
     @JoinColumn(name = "teacher_id")
     private User teacher;
 
+    @OneToMany(mappedBy = "course", fetch = FetchType.LAZY,
+            cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("orderIndex ASC")
+    private List<Module> modules = new ArrayList<>();
+
     public Course() {}
 
     public Course(String title, String description) {
         this.title = title;
         this.description = description;
+    }
+
+    // Удобный метод для двусторонней связи
+    public void addModule(Module module) {
+        modules.add(module);
+        module.setCourse(this);
+    }
+
+    public void removeModule(Module module) {
+        modules.remove(module);
+        module.setCourse(null);
     }
 
     public Long getId() { return id; }
@@ -50,4 +69,6 @@ public class Course {
 
     public User getTeacher() { return teacher; }
     public void setTeacher(User teacher) { this.teacher = teacher; }
+
+    public List<Module> getModules() { return modules; }
 }

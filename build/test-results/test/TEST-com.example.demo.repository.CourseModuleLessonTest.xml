@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.demo.repository.CourseModuleLessonTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-29T04:13:31.685Z" hostname="alex-System-Product-Name" time="4.314">
+  <properties/>
+  <testcase name="shouldCascadePersistCourseModulesAndLessons()" classname="com.example.demo.repository.CourseModuleLessonTest" time="0.652"/>
+  <testcase name="shouldLoadModulesWithJoinFetch()" classname="com.example.demo.repository.CourseModuleLessonTest" time="0.033"/>
+  <testcase name="shouldCascadeDeleteModulesAndLessonsWhenCourseDeleted()" classname="com.example.demo.repository.CourseModuleLessonTest" time="0.037"/>
+  <testcase name="shouldLoadModulesAndLessonsWithTwoLevelJoinFetch()" classname="com.example.demo.repository.CourseModuleLessonTest" time="0.019"/>
+  <testcase name="shouldThrowLazyInitializationExceptionForModulesCollection()" classname="com.example.demo.repository.CourseModuleLessonTest" time="0.014"/>
+  <system-out><![CDATA[12:13:31.835 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.demo.repository.CourseModuleLessonTest]: CourseModuleLessonTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+12:13:31.949 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.demo.DemoApplication for test class com.example.demo.repository.CourseModuleLessonTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-11-29T12:13:32.281+08:00  INFO 33008 --- [demo] [    Test worker] c.e.d.repository.CourseModuleLessonTest  : Starting CourseModuleLessonTest using Java 17.0.21.1 with PID 33008 (started by alex in /home/alex/alex/FirstSpring)
+2026-11-29T12:13:32.282+08:00  INFO 33008 --- [demo] [    Test worker] c.e.d.repository.CourseModuleLessonTest  : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T12:13:32.551+08:00  INFO 33008 --- [demo] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T12:13:32.597+08:00  INFO 33008 --- [demo] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 38 ms. Found 5 JPA repository interfaces.
+2026-11-29T12:13:32.859+08:00  INFO 33008 --- [demo] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-29T12:13:32.922+08:00  INFO 33008 --- [demo] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-11-29T12:13:33.258+08:00  INFO 33008 --- [demo] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T12:13:33.284+08:00  INFO 33008 --- [demo] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-29T12:13:33.435+08:00  INFO 33008 --- [demo] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3dec79f8
+2026-11-29T12:13:33.436+08:00  INFO 33008 --- [demo] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-29T12:13:33.501+08:00  INFO 33008 --- [demo] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/learning_platform]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.9
+	Default catalog/schema: learning_platform/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T12:13:34.457+08:00  INFO 33008 --- [demo] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T12:13:34.540+08:00  INFO 33008 --- [demo] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T12:13:34.637+08:00  INFO 33008 --- [demo] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-29T12:13:35.227+08:00  INFO 33008 --- [demo] [    Test worker] c.e.d.repository.CourseModuleLessonTest  : Started CourseModuleLessonTest in 3.216 seconds (process running for 4.255)
+Hibernate: 
+    insert 
+    into
+        category
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        course
+        (category_id, description, duration_hours, teacher_id, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        m1_0.id,
+        m1_0.course_id,
+        m1_0.order_index,
+        m1_0.title 
+    from
+        module m1_0 
+    where
+        m1_0.course_id=? 
+    order by
+        m1_0.order_index
+Hibernate: 
+    select
+        count(*) 
+    from
+        lesson l1_0
+Hibernate: 
+    insert 
+    into
+        category
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        course
+        (category_id, description, duration_hours, teacher_id, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    select
+        distinct c1_0.id,
+        c1_0.category_id,
+        c1_0.description,
+        c1_0.duration_hours,
+        m1_0.course_id,
+        m1_0.id,
+        m1_0.order_index,
+        m1_0.title,
+        c1_0.teacher_id,
+        c1_0.title 
+    from
+        course c1_0 
+    left join
+        module m1_0 
+            on c1_0.id=m1_0.course_id 
+    where
+        c1_0.id=? 
+    order by
+        m1_0.order_index
+Hibernate: 
+    insert 
+    into
+        category
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        course
+        (category_id, description, duration_hours, teacher_id, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    delete 
+    from
+        lesson 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        module 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        course 
+    where
+        id=?
+Hibernate: 
+    select
+        m1_0.id,
+        m1_0.course_id,
+        m1_0.order_index,
+        m1_0.title 
+    from
+        module m1_0 
+    where
+        m1_0.id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        lesson l1_0
+Hibernate: 
+    insert 
+    into
+        category
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        course
+        (category_id, description, duration_hours, teacher_id, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        lesson
+        (content, module_id, order_index, title, video_url) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        distinct c1_0.id,
+        c1_0.category_id,
+        c1_0.description,
+        c1_0.duration_hours,
+        m1_0.course_id,
+        m1_0.id,
+        m1_0.order_index,
+        m1_0.title,
+        c1_0.teacher_id,
+        c1_0.title 
+    from
+        course c1_0 
+    left join
+        module m1_0 
+            on c1_0.id=m1_0.course_id 
+    where
+        c1_0.id=? 
+    order by
+        m1_0.order_index
+Hibernate: 
+    select
+        l1_0.module_id,
+        l1_0.id,
+        l1_0.content,
+        l1_0.order_index,
+        l1_0.title,
+        l1_0.video_url 
+    from
+        lesson l1_0 
+    where
+        l1_0.module_id=? 
+    order by
+        l1_0.order_index
+Hibernate: 
+    insert 
+    into
+        category
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        course
+        (category_id, description, duration_hours, teacher_id, title) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        module
+        (course_id, order_index, title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.category_id,
+        c1_0.description,
+        c1_0.duration_hours,
+        c1_0.teacher_id,
+        c1_0.title 
+    from
+        course c1_0 
+    where
+        c1_0.id=?
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
