@@ -2,6 +2,9 @@ package com.example.demo.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "lesson")
 public class Lesson {
@@ -24,6 +27,17 @@ public class Lesson {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "module_id", nullable = false)
     private Module module;
+
+    @OneToMany(mappedBy = "lesson", fetch = FetchType.LAZY,
+            cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Assignment> assignments = new ArrayList<>();
+
+    public List<Assignment> getAssignments() { return assignments; }
+
+    public void addAssignment(Assignment assignment) {
+        assignments.add(assignment);
+        assignment.setLesson(this);
+    }
 
     public Lesson() {}
 
