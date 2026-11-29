@@ -12,6 +12,7 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
 
     List<Course> findByCategoryId(Long categoryId);
     List<Course> findByTeacherId(Long teacherId);
+    List<Course> findByTagsName(String tagName);
 
     // JOIN FETCH — способ обойти LazyInitializationException для modules
     @Query("SELECT DISTINCT c FROM Course c LEFT JOIN FETCH c.modules WHERE c.id = :id")
