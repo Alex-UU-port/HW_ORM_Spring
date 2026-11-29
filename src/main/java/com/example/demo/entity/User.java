@@ -2,6 +2,9 @@ package com.example.demo.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "users")
 public class User {
@@ -23,6 +26,9 @@ public class User {
     @OneToOne(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private Profile profile;
 
+    @OneToMany(mappedBy = "student", fetch = FetchType.LAZY)
+    private List<Enrollment> enrollments = new ArrayList<>();
+
     public User() {}
 
     public User(String name, String email, Role role) {
@@ -31,7 +37,6 @@ public class User {
         this.role = role;
     }
 
-    // Метод для двусторонней связи
     public void setProfile(Profile profile) {
         this.profile = profile;
         if (profile != null) {
@@ -39,7 +44,11 @@ public class User {
         }
     }
 
-    // Геттеры и сеттеры
+    public void addEnrollment(Enrollment enrollment) {
+        enrollments.add(enrollment);
+        enrollment.setStudent(this);
+    }
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -53,4 +62,6 @@ public class User {
     public void setRole(Role role) { this.role = role; }
 
     public Profile getProfile() { return profile; }
+
+    public List<Enrollment> getEnrollments() { return enrollments; }
 }

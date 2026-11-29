@@ -41,7 +41,17 @@ public class Course {
         this.description = description;
     }
 
-    // Удобный метод для двусторонней связи
+    @OneToMany(mappedBy = "course", fetch = FetchType.LAZY)
+    private List<Enrollment> enrollments = new ArrayList<>();
+
+    public List<Enrollment> getEnrollments() { return enrollments; }
+
+    public void addEnrollment(Enrollment enrollment) {
+        enrollments.add(enrollment);
+        enrollment.setCourse(this);
+    }
+
+    // Метод для двусторонней связи
     public void addModule(Module module) {
         modules.add(module);
         module.setCourse(this);
