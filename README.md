@@ -14,44 +14,44 @@
 
 ## Запуск проекта
 
-### Вариант A. Одной командой (Docker)
+### Вариант A. Одной командой (Docker) — рекомендуется
 
-Нужны только Docker и Docker Compose. БД и приложение поднимаются вместе:
+Нужны только Docker и Docker Compose. Сборка и запуск приложения и PostgreSQL:
 
+    cp .env.example .env
     docker compose up -d --build
 
-Приложение будет доступно на http://localhost:8080, Swagger UI — на http://localhost:8080/swagger-ui.html.
-Остановить: `docker compose down` (добавьте `-v`, чтобы удалить данные БД).
+Перед запуском откройте `.env` и задайте свой пароль в `DB_PASSWORD` (в `.env.example` стоит заглушка `change-me`). Файл `.env` не попадает в git.
 
-PostgreSQL внутри Docker не публикуется на порт хоста, чтобы не конфликтовать с локально установленной БД.
+После старта (около минуты на первую сборку):
 
-### Вариант B. Локально
+- приложение: http://localhost:8080
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- PostgreSQL с хоста: `localhost:5433` (логин и пароль из `.env`)
 
-#### 1. Подготовка базы данных
+Docker сам создаёт базы `learning_platform` (для приложения) и `learning_platform_test` (для тестов) и заполняет `learning_platform` тестовыми данными.
 
-Создайте базу данных PostgreSQL:
+Остановить: `docker compose down`. Чтобы удалить данные БД: `docker compose down -v`.
+
+### Вариант B. Локально (без Docker)
+
+Нужен PostgreSQL 17 на порту 5432. Значения берутся из `.env` (`DB_USERNAME`, `DB_PASSWORD`, при необходимости `DB_URL`):
+
+    cp .env.example .env
+
+Создайте базы:
 
     CREATE DATABASE learning_platform;
+    CREATE DATABASE learning_platform_test;
 
-Настройте подключение в `src/main/resources/application.properties`:
-
-    spring.datasource.url=jdbc:postgresql://localhost:5432/learning_platform
-    spring.datasource.username=postgres
-    spring.datasource.password=ВАШ_ПАРОЛЬ
-    spring.jpa.hibernate.ddl-auto=update
-    spring.jpa.show-sql=true
-    spring.jpa.properties.hibernate.format_sql=true
-
-Параметры подключения вынесены в конфигурацию — в коде нет захардкоженных URL, логинов и паролей.
-
-#### 2. Сборка и запуск
+#### Сборка и запуск
 
     ./gradlew clean build
     ./gradlew bootRun
 
 Приложение будет доступно по адресу http://localhost:8080.
 
-#### 3. Тестовые данные
+#### Тестовые данные
 
 При первом запуске DataInitializer (профиль !test) автоматически создаёт:
 
@@ -149,7 +149,7 @@ Enum: Role (STUDENT/TEACHER/ADMIN), EnrollmentStatus (ACTIVE/COMPLETED/CANCELLED
 
     ./gradlew clean test
 
-Тесты используют базу `learning_platform_test` на локальном PostgreSQL (логин и пароль — как в `application.properties`). Перед первым запуском создайте её:
+Тесты используют базу `learning_platform_test` (логин и пароль — из `.env`). При запуске через Docker она создаётся автоматически; при локальном запуске создайте её:
 
     CREATE DATABASE learning_platform_test;
 
