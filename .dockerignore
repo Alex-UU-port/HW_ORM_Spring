@@ -1,0 +1,6 @@
+.git
+.gradle
+.idea
+.neo
+build
+*.md
