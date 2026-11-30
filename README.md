@@ -149,6 +149,10 @@ Enum: Role (STUDENT/TEACHER/ADMIN), EnrollmentStatus (ACTIVE/COMPLETED/CANCELLED
 
     ./gradlew clean test
 
+Тесты используют базу `learning_platform_test` на локальном PostgreSQL (логин и пароль — как в `application.properties`). Перед первым запуском создайте её:
+
+    CREATE DATABASE learning_platform_test;
+
 Покрыто:
 
 - Репозитории (@DataJpaTest + @AutoConfigureTestDatabase(replace = NONE)): CRUD, каскадное сохранение и удаление, unique constraints, FK-ограничения, LAZY.
@@ -156,6 +160,21 @@ Enum: Role (STUDENT/TEACHER/ADMIN), EnrollmentStatus (ACTIVE/COMPLETED/CANCELLED
 - REST API (@SpringBootTest + @AutoConfigureMockMvc): создание курса, получение, 404, 400 при невалидном теле.
 
 Все тесты используют реальный PostgreSQL (@AutoConfigureTestDatabase(replace = NONE)), что подтверждает корректность схемы, созданной Hibernate.
+
+## Выполнение требований
+
+| Требование | Реализация |
+|------------|------------|
+| Модель данных: 15+ сущностей, связи 1-1, 1-M, M-M | 15 сущностей и 3 enum, все типы связей (см. «Модель данных») |
+| Репозитории и CRUD | Spring Data репозитории для ключевых сущностей; создание, чтение, обновление описания и удаление курса с каскадом |
+| Запись на курс | Проверка дубликата, отписка, списки курсов студента и студентов курса |
+| Тесты / викторины | Quiz, Question, AnswerOption, QuizSubmission; подсчёт результата, запрет повторной попытки, `GET /api/quizzes/{id}/results` |
+| Валидация и обработка ошибок | Bean Validation, централизованная обработка через `@RestControllerAdvice`, ответы в формате ProblemDetail |
+| Предзаполнение данными | DataInitializer (см. «Тестовые данные») |
+| Unit- и интеграционные тесты | 50 тестов: сервисы, репозитории, REST API |
+| Архитектура | Разделение на слои: entity, repository, service, web, dto, exception, config |
+| Документация | README: установка, запуск, API, архитектура, тестирование |
+| Swagger | springdoc-openapi, интерактивная документация на `/swagger-ui.html` |
 
 ## Структура проекта
 

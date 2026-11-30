@@ -4,3 +4,4 @@
 .neo
 build
 *.md
+.env

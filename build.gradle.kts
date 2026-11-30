@@ -29,6 +29,18 @@ dependencies {
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 }
 
+val dotEnv: Map<String, String> = rootProject.file(".env").takeIf { it.exists() }
+	?.readLines()
+	?.filter { it.contains('=') && !it.startsWith('#') }
+	?.associate { it.substringBefore('=').trim() to it.substringAfter('=').trim() }
+	?: emptyMap()
+
 tasks.withType<Test> {
 	useJUnitPlatform()
+	environment("SPRING_PROFILES_ACTIVE", "test")
+	dotEnv.forEach { (k, v) -> environment(k, v) }
+}
+
+tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
+	dotEnv.forEach { (k, v) -> environment(k, v) }
 }
